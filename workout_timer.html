@@ -94,6 +94,45 @@
       flex-wrap: wrap;
     }
     .status b { color: var(--text); }
+    .barWrap {
+      position: relative;
+      padding-top: 31px;
+    }
+    .crab {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 42px;
+      height: 30px;
+      transition: left .15s linear;
+    }
+    .crab svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      shape-rendering: crispEdges;
+    }
+    .crab .legsB { visibility: hidden; }
+    .crab.walking svg { animation: crabBob .4s steps(1) infinite; }
+    .crab.walking .legsA { animation: crabStepA .4s steps(1) infinite; }
+    .crab.walking .legsB { animation: crabStepB .4s steps(1) infinite; }
+    .crab.cheer svg { animation: crabHop .5s ease-in-out 4; }
+    @keyframes crabBob {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+    @keyframes crabStepA {
+      0% { visibility: visible; }
+      50% { visibility: hidden; }
+    }
+    @keyframes crabStepB {
+      0% { visibility: hidden; }
+      50% { visibility: visible; }
+    }
+    @keyframes crabHop {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
     .barTrack {
       width: 100%;
       height: 18px;
@@ -207,6 +246,10 @@
       50% { transform: scale(1.02, 1.04); }
     }
     @media (prefers-reduced-motion: reduce) {
+      .crab, .crab svg, .crab .legsA, .crab .legsB {
+        animation: none !important;
+        transition: none;
+      }
       .petSprite {
         animation: none !important;
       }
@@ -253,8 +296,37 @@
         <div>全体の残り <b id="totalRemain">7:55</b></div>
       </div>
 
-      <div class="barTrack" aria-hidden="true">
-        <div id="progress" class="bar"></div>
+      <div class="barWrap" aria-hidden="true">
+        <div id="crab" class="crab">
+          <svg viewBox="0 0 14 10">
+            <g fill="#d97757">
+              <rect x="0" y="0" width="1" height="1"/>
+              <rect x="0" y="1" width="3" height="2"/>
+              <rect x="13" y="0" width="1" height="1"/>
+              <rect x="11" y="1" width="3" height="2"/>
+              <rect x="2" y="3" width="10" height="5"/>
+            </g>
+            <g fill="#1f1f1f">
+              <rect x="4" y="4" width="1" height="2"/>
+              <rect x="9" y="4" width="1" height="2"/>
+            </g>
+            <g class="legsA" fill="#d97757">
+              <rect x="3" y="8" width="1" height="2"/>
+              <rect x="5" y="8" width="1" height="2"/>
+              <rect x="8" y="8" width="1" height="2"/>
+              <rect x="10" y="8" width="1" height="2"/>
+            </g>
+            <g class="legsB" fill="#d97757">
+              <rect x="2" y="8" width="1" height="2"/>
+              <rect x="4" y="8" width="1" height="2"/>
+              <rect x="9" y="8" width="1" height="2"/>
+              <rect x="11" y="8" width="1" height="2"/>
+            </g>
+          </svg>
+        </div>
+        <div class="barTrack">
+          <div id="progress" class="bar"></div>
+        </div>
       </div>
 
       <div id="countdownHint" class="countdown"></div>
@@ -289,6 +361,7 @@
   const roundEl = $('roundDisplay');
   const totalRemainEl = $('totalRemain');
   const progressEl = $('progress');
+  const crabEl = $('crab');
   const countdownHint = $('countdownHint');
   const ICONS = {
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
@@ -570,6 +643,11 @@
   pet.addEventListener('error', showPetFallback);
   if (pet.complete && pet.naturalWidth === 0) showPetFallback();
 
+  // カニをバーの進み具合に合わせて左端から右端へ動かす（右端でもはみ出さないよう自分の幅を引く）。
+  function moveCrab(ratio) {
+    crabEl.style.left = `calc((100% - 42px) * ${ratio})`;
+  }
+
   function update() {
     const names = {
       idle: '開始前',
@@ -602,6 +680,9 @@
 
     progressEl.style.width = `${elapsedRatio * 100}%`;
     progressEl.style.backgroundColor = progressColor(remainingRatio);
+    moveCrab(elapsedRatio);
+    crabEl.classList.toggle('walking', running && ['prep','work','rest'].includes(phase));
+    if (phase !== 'done') crabEl.classList.remove('cheer');
 
     if (running && ['prep','work','rest'].includes(phase) &&
         visibleSeconds <= 3 && visibleSeconds > 0) {
@@ -758,6 +839,8 @@
     update();
     progressEl.style.width = '100%';
     progressEl.style.backgroundColor = '#22c55e';
+    moveCrab(1);
+    crabEl.classList.add('cheer');
 
     startBtn.disabled = false;
     setButton(startBtn, 'play', 'もう一度');
