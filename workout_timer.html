@@ -102,7 +102,7 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: 42px;
+      width: 40px;
       height: 30px;
       transition: left .15s linear;
     }
@@ -298,29 +298,27 @@
 
       <div class="barWrap" aria-hidden="true">
         <div id="crab" class="crab">
-          <svg viewBox="0 0 14 10">
-            <g fill="#d97757">
-              <rect x="0" y="0" width="1" height="1"/>
-              <rect x="0" y="1" width="3" height="2"/>
-              <rect x="13" y="0" width="1" height="1"/>
-              <rect x="11" y="1" width="3" height="2"/>
-              <rect x="2" y="3" width="10" height="5"/>
+          <svg viewBox="0 0 12 9">
+            <g fill="#e07128">
+              <rect x="1" y="0" width="10" height="7"/>
+              <rect x="0" y="3" width="1" height="2"/>
+              <rect x="11" y="3" width="1" height="2"/>
             </g>
-            <g fill="#1f1f1f">
-              <rect x="4" y="4" width="1" height="2"/>
-              <rect x="9" y="4" width="1" height="2"/>
+            <g fill="#000">
+              <rect x="2" y="3" width="1" height="1"/>
+              <rect x="9" y="3" width="1" height="1"/>
             </g>
-            <g class="legsA" fill="#d97757">
-              <rect x="3" y="8" width="1" height="2"/>
-              <rect x="5" y="8" width="1" height="2"/>
-              <rect x="8" y="8" width="1" height="2"/>
-              <rect x="10" y="8" width="1" height="2"/>
+            <g class="legsA" fill="#e07128">
+              <rect x="1" y="7" width="1" height="2"/>
+              <rect x="3" y="7" width="1" height="2"/>
+              <rect x="8" y="7" width="1" height="2"/>
+              <rect x="10" y="7" width="1" height="2"/>
             </g>
-            <g class="legsB" fill="#d97757">
-              <rect x="2" y="8" width="1" height="2"/>
-              <rect x="4" y="8" width="1" height="2"/>
-              <rect x="9" y="8" width="1" height="2"/>
-              <rect x="11" y="8" width="1" height="2"/>
+            <g class="legsB" fill="#e07128">
+              <rect x="2" y="7" width="1" height="2"/>
+              <rect x="4" y="7" width="1" height="2"/>
+              <rect x="7" y="7" width="1" height="2"/>
+              <rect x="9" y="7" width="1" height="2"/>
             </g>
           </svg>
         </div>
@@ -645,7 +643,7 @@
 
   // カニをバーの進み具合に合わせて左端から右端へ動かす（右端でもはみ出さないよう自分の幅を引く）。
   function moveCrab(ratio) {
-    crabEl.style.left = `calc((100% - 42px) * ${ratio})`;
+    crabEl.style.left = `calc((100% - 40px) * ${ratio})`;
   }
 
   function update() {
